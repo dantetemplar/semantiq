@@ -644,6 +644,7 @@ def new_check_page():
                             result.review,
                             document_name or "Без названия",
                             criteria_id=selected_criteria.id if selected_criteria else None,
+                            accept=result.accept,
                         )
 
                         # Redirect to the check page
@@ -663,7 +664,14 @@ def new_check_page():
 def check_page(check_id: str):
     check = check_manager.get_check(check_id)
     if check:
-        st.header(f"Результат проверки: {check.name}")
+        status_icon = "✅" if check.accept else "❌"
+        status_text = "Принят" if check.accept else "Не принят"
+        st.header(f"{status_icon} Результат проверки: {check.name}")
+        
+        if check.accept:
+            st.success(f"**Статус:** {status_text}")
+        else:
+            st.error(f"**Статус:** {status_text}")
 
         # Show which criteria were used
         if check.criteria_id:
@@ -718,9 +726,10 @@ def create_pages():
             with history_container:
                 for check in checks:
                     page = st.Page(lambda c=check: check_page(c.id), url_path=f"check_{check.id}")
+                    icon = "✅" if check.accept else "❌"
                     st.page_link(
                         page,
-                        label=f"{'✅' if not check.issues else '❌'} {check.name}",
+                        label=f"{icon} {check.name}",
                         icon=None,
                         use_container_width=True,
                     )

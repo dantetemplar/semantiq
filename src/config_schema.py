@@ -11,7 +11,7 @@ class AISettings(SettingBaseModel):
     "Base URL for OpenAI-compatible API"
     openai_api_key: SecretStr
     "API key for OpenAI-compatible API"
-    openai_model: str = "gpt-5-chat-latest"
+    openai_model: str = "gpt-4.1-mini"
     "Model name for OpenAI-compatible API"
 
 

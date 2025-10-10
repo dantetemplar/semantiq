@@ -11,6 +11,7 @@ from src.logging_ import logger
 class AnalysisResponse(BaseModel):
     issues: list[Issue]
     review: str = Field(description="Текст обзора документа в формате markdown")
+    accept: bool = Field(description="Принят ли документ по результатам проверки (true - принят, false - не принят)")
 
 
 async def analyze_document(
@@ -77,7 +78,7 @@ async def analyze_document(
             instructions=prompts["system"] if do_we_need_instructions else None,
             input=[user_message],
             previous_response_id=previous_response_id,
-            temperature=0.2 if settings.ai.openai_model == "gpt-5-chat-latest" else None,
+            temperature=0.2
         )
         t2 = time.monotonic()
         logger.info(f"Time taken on api call: {t2 - t1:.2f} seconds")

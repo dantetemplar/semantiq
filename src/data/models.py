@@ -36,3 +36,4 @@ class Check(BaseModel):
     document_name: str
     review: str | None = None
     criteria_id: str | None = None
+    accept: bool | None = None

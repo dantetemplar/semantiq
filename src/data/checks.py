@@ -61,7 +61,7 @@ class CheckManager:
         return self._dict_to_check(data)
 
     def add_check(
-        self, document_text: str, issues: list[Issue], review: str | None, document_name: str, criteria_id: str | None = None
+        self, document_text: str, issues: list[Issue], review: str | None, document_name: str, criteria_id: str | None = None, accept: bool | None = None
     ) -> Check:
         """Add a new check result"""
         timestamp = datetime.now()
@@ -76,6 +76,7 @@ class CheckManager:
             review=review,
             document_name=document_name,
             criteria_id=criteria_id,
+            accept=accept,
         )
 
         checks_collection = self._get_user_checks()
