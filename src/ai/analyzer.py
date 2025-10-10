@@ -77,6 +77,7 @@ async def analyze_document(
             instructions=prompts["system"] if do_we_need_instructions else None,
             input=[user_message],
             previous_response_id=previous_response_id,
+            temperature=0.2 if settings.ai.openai_model == "gpt-5-chat-latest" else None,
         )
         t2 = time.monotonic()
         logger.info(f"Time taken on api call: {t2 - t1:.2f} seconds")

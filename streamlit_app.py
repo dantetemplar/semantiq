@@ -564,6 +564,14 @@ def new_check_page():
     else:
         clean_name = selected_option.replace("📄 ", "")
         selected_example = next(f for f in example_docs if clean_name in f.name)
+        with open(selected_example, "rb") as f:
+            st.download_button(
+                label="📥 Скачать выбранный пример",
+                data=f.read(),
+                file_name=selected_example.name,
+                mime="application/pdf",
+                use_container_width=True
+            )
 
     # Process file (uploaded or example)
     file_to_process = None
