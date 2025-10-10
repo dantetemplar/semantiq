@@ -175,6 +175,237 @@ except Exception:
     logger.error("Ошибка при загрузке примеров критериев", exc_info=True)
 
 
+def landing_page():
+    st.markdown(
+        """
+        <style>
+        .hero-section {
+            text-align: center;
+            padding: 3rem 1rem 2rem 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+        }
+        .feature-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+        .feature-text {
+            color: #6b7280;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-right: 0.75rem;
+            vertical-align: middle;
+        }
+        .step-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .step-content {
+            flex: 1;
+        }
+        </style>
+        
+        <div class="hero-section">
+            <div class="hero-title">⚖️ SemantiQ.AI</div>
+            <div class="hero-subtitle">Интеллектуальный анализ юридических документов на основе ИИ</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("### ✨ Возможности платформы")
+    
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.markdown(
+            """
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <div class="feature-title">Анализ документов</div>
+                <div class="feature-text">
+                    Автоматическая проверка документов по критериям с использованием GPT-5
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        
+    with col2:
+        st.markdown(
+            """
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <div class="feature-title">Поиск проблем</div>
+                <div class="feature-text">
+                    Выявление несоответствий, ошибок и проблемных мест с точными цитатами
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        
+    with col3:
+        st.markdown(
+            """
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Быстрая обработка</div>
+                <div class="feature-text">
+                    Анализ контрактов, НПА и других документов за считанные минуты
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.markdown(
+            """
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <div class="feature-title">История проверок</div>
+                <div class="feature-text">
+                    Сохранение всех проверок с возможностью повторного просмотра результатов
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        
+    with col2:
+        st.markdown(
+            """
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Гибкие критерии</div>
+                <div class="feature-text">
+                    Создавайте собственные наборы критериев для разных типов документов
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        
+    with col3:
+        st.markdown(
+            """
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <div class="feature-title">Все форматы</div>
+                <div class="feature-text">
+                    Поддержка PDF, Word, Excel, PowerPoint и текстового ввода
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown("---")
+    
+    st.markdown("### 🚀 Как начать работу?")
+    st.markdown(
+        """
+        <div style="padding: 1rem 0;">
+            <div class="step-item">
+                <span class="step-number">1</span>
+                <div class="step-content" style="font-size: 1.1rem;">
+                    <strong>Загрузите критерии</strong> — используйте готовые примеры или создайте свои
+                </div>
+            </div>
+            <div class="step-item">
+                <span class="step-number">2</span>
+                <div class="step-content" style="font-size: 1.1rem;">
+                    <strong>Выберите документ</strong> — загрузите файл или вставьте текст
+                </div>
+            </div>
+            <div class="step-item">
+                <span class="step-number">3</span>
+                <div class="step-content" style="font-size: 1.1rem;">
+                    <strong>Получите результат</strong> — детальный отчет с проблемными местами
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("---")
+    
+    _new_check_page = st.Page(new_check_page, url_path="new_check")
+    _criteria_page = st.Page(criteria_page, url_path="criteria")
+    
+    col1, col2 = st.columns([1, 1])
+    with col1:
+        st.page_link(_new_check_page, label="Начать проверку", icon="🚀", width="stretch")
+    with col2:
+        st.page_link(_criteria_page, label="Настроить критерии", icon="⚙️", width="stretch")
+
+    st.markdown(
+        """
+        <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: #f9fafb; border-radius: 10px;">
+            <p style="color: #6b7280; font-size: 0.95rem;">
+                💡 Для получения полной версии и консультаций обращайтесь 
+                <a href="https://t.me/shmulev" target="_blank" style="color: #667eea; text-decoration: none; font-weight: 600;">@shmulev</a>
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def criteria_page():
     st.header("Управление критериями")
 
@@ -459,13 +690,15 @@ def check_page(check_id: str):
 
 # Create navigation
 def create_pages():
-    _criteria_page = st.Page(criteria_page, url_path="criteria", default=True)
+    _landing_page = st.Page(landing_page, url_path="home", default=True)
+    _criteria_page = st.Page(criteria_page, url_path="criteria")
     _new_check_page = st.Page(new_check_page, url_path="new_check")
 
-    pages = [_criteria_page, _new_check_page]
+    pages = [_landing_page, _criteria_page, _new_check_page]
     with st.sidebar:
-        st.page_link(_criteria_page, label="Настройка критериев", icon="⚙️")
+        st.page_link(_landing_page, label="Главная", icon="🏠")
         st.page_link(_new_check_page, label="Новая проверка", icon="➕")
+        st.page_link(_criteria_page, label="Настройка критериев", icon="⚙️")
 
     # Add check history in a scrollable container
     checks = check_manager.get_checks()

@@ -77,8 +77,6 @@ async def analyze_document(
             instructions=prompts["system"] if do_we_need_instructions else None,
             input=[user_message],
             previous_response_id=previous_response_id,
-            text={"verbosity": "low"},
-            reasoning={"effort": "low"},
         )
         t2 = time.monotonic()
         logger.info(f"Time taken on api call: {t2 - t1:.2f} seconds")
