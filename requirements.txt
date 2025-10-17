@@ -176,7 +176,7 @@ lxml==6.0.2
     #   python-pptx
 magika==0.6.2
     # via markitdown
-mammoth==1.10.0
+mammoth==1.11.0
     # via markitdown
 markdownify==1.2.0
     # via markitdown
