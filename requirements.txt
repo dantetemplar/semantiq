@@ -18,7 +18,7 @@ audioop-lts==0.2.2 ; python_full_version >= '3.13'
     #   standard-aifc
 azure-ai-documentintelligence==1.0.2
     # via markitdown
-azure-core==1.35.1
+azure-core==1.38.0
     # via
     #   azure-ai-documentintelligence
     #   azure-identity
@@ -176,7 +176,7 @@ lxml==6.0.2
     #   python-pptx
 magika==0.6.2
     # via markitdown
-mammoth==1.10.0
+mammoth==1.11.0
     # via markitdown
 markdownify==1.2.0
     # via markitdown
@@ -258,7 +258,7 @@ protobuf==6.32.1
     #   streamlit
 pyarrow==21.0.0
     # via streamlit
-pyasn1==0.6.1
+pyasn1==0.6.2
     # via
     #   pyasn1-modules
     #   rsa
@@ -399,7 +399,7 @@ typing-inspection==0.4.2
     # via pydantic
 tzdata==2025.2
     # via pandas
-urllib3==2.5.0
+urllib3==2.6.3
     # via requests
 watchdog==6.0.0 ; sys_platform != 'darwin'
     # via streamlit
